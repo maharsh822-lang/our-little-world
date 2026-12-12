@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Little Forever 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #ffe0ed, #fff7fa, #ffcddd);
+      color: #87445f;
+      text-align: center;
+    }
+    section {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    section.active { display: flex; }
+    h1 { font-size: 2.4rem; }
+    h2 { color: #c66e91; }
+    p { line-height: 1.8; max-width: 600px; }
+    button {
+      background: #e88caf;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 13px 24px;
+      margin: 9px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #d56d96; }
+    .card {
+      background: #ffffffd9;
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 600px;
+      width: 100%;
+      margin: 12px auto;
+      box-shadow: 0 8px 25px #c8799630;
+    }
+    .heart { font-size: 48px; animation: beat 1s infinite; }
+    @keyframes beat { 50% { transform: scale(1.2); } }
+    .small { font-size: 13px; color: #a56a82; }
+    #letter .card { text-align: left; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <section id="home" class="active">
+    <div class="heart">💗</div>
+    <h1>Happy 2 Years, Baby Girl!</h1>
+    <p>Two years, countless memories, endless conversations and one person I never want to lose.</p>
+    <h2>Welcome to our little world, madam jiii 🌷</h2>
+    <button onclick="show('story')">Enter Our World 💌</button>
+    <p class="small">Made with all my love, just for you.</p>
+  </section>
+  <section id="story">
+    <h1>Our Little Story 🥹</h1>
+    <div class="card">
+      <h2>Chapter 1 — The Beginning</h2>
+      <p>The day you became someone special to me. I didn't know how important you would become.</p>
+    </div>
+    <div class="card">
+      <h2>Chapter 2 — Our Memories</h2>
+      <p>Every laugh, every silly fight, every late-night conversation. I treasure all of it.</p>
+    </div>
+    <div class="card">
+      <h2>Chapter 3 — Two Years Together</h2>
+      <p>Distance couldn't stop us from building something beautiful. And I still choose you.</p>
+    </div>
+    <button onclick="show('notes')">Little Surprises 💕</button>
+    <button onclick="show('home')">Back</button>
+  </section>
+  <section id="notes">
+    <h1>Open When... 💌</h1>
+    <div class="card">
+      <button onclick="reveal('sad')">When you're sad 🥺</button>
+      <p id="sad" hidden>Come here, baccha. I wish I could hug you right now. You don't have to handle everything alone. I'm always here for you.</p>
+    </div>
+    <div class="card">
+      <button onclick="reveal('miss')">When you miss me 💗</button>
+      <p id="miss" hidden>We're under the same sky, even when we're far apart. My heart is always with you. I miss you, betu.</p>
+    </div>
+    <div class="card">
+      <button onclick="reveal('angry')">When you're angry with me 😭</button>
+      <p id="angry" hidden>Madam jiii, I know I can be annoying sometimes. But I never want to hurt you. Let's understand each other and fix things together.</p>
+    </div>
+    <div class="card">
+      <button onclick="reveal('love')">When you need love ❤️</button>
+      <p id="love" hidden>You're my favourite person, my happiness and my safe place. I love you exactly as you are.</p>
+    </div>
+    <button onclick="show('quiz')">One Little Game 🎀</button>
+    <button onclick="show('home')">Back</button>
+  </section>
+  <section id="quiz">
+    <h1>How Well Do You Know Us? 💞</h1>
+    <div class="card">
+      <h2>Who is more annoying?</h2>
+      <button onclick="answer('Obviously you! 😂')">You</button>
+      <button onclick="answer('Both of us, madam jiii! 😭')">Both</button>
+      <p id="answer"></p>
+    </div>
+    <div class="card">
+      <h2>Who loves the other more?</h2>
+      <button onclick="answer('Impossible to measure. We both love each other! 💗')">Me</button>
+      <button onclick="answer('Obviously me! 😂')">You</button>
+    </div>
+    <button onclick="show('letter')">Your Biggest Surprise 💌</button>
+    <button onclick="show('home')">Back</button>
+  </section>
+  <section id="letter">
+    <h1>For My Baby Girl 💗</h1>
+    <div class="card">
+My dearest madam jiii,
+
+Happy 2nd anniversary, my love.
+
+Two years. Sometimes I still can't believe we have come this far together. We've shared smiles, laughter, silly moments, arguments, misunderstandings and so many memories.
+
+I know our distance isn't always easy. There are days when I wish I could simply hold your hand, hug you when you're sad, look into your eyes and tell you how much you mean to me.
+
+I know I'm not perfect. Sometimes I make mistakes, sometimes I overthink, and sometimes I don't express my feelings the way I should. But one thing I never want you to doubt is how much I love you.
+
+Thank you for being my baby girl, my betu, my baccha and my favourite person.
+
+I don't want just two beautiful years with you. I want countless more memories, more laughter, more hugs, more adventures and a future where distance is no longer between us.
+
+If I could choose again, I would still choose you.
+
+Happy 2 years, my love.
+
+I love you endlessly. ❤️
+
+Forever yours,
+
+Your favourite person 💗
+    </div>
+    <div class="heart">💗</div>
+    <h2>Here's to our forever.</h2>
+    <button onclick="show('home')">Read It Again 🥹</button>
+  </section>
+  <script>
+    function show(id) {
+      document.querySelectorAll('section').forEach(section => section.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function reveal(id) {
+      const message = document.getElementById(id);
+      message.hidden = !message.hidden;
+    }
+    function answer(message) {
+      document.getElementById('answer').textContent = message;
+    }
+  </script>
+</body>
+</html>
